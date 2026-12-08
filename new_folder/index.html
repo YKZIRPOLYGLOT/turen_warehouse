@@ -1,24 +1,27 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
   <title>Pemberitahuan Sistem — Turen Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-base: #07090e;
-      --surface: rgba(17, 22, 34, 0.72);
-      --surface-highlight: rgba(255, 255, 255, 0.04);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-accent: rgba(212, 175, 55, 0.35);
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
-      --gold-primary: #e5c158;
-      --gold-glow: rgba(229, 193, 88, 0.14);
-      --cyan-accent: #38bdf8;
+      color-scheme: dark;
+      --bg-base: #090d16;
+      --card-bg: #111827;
+      --panel-bg: #182234;
+      --border-subtle: rgba(255, 255, 255, 0.14);
+      --text-white: #ffffff;
+      --text-body: #e2e8f0;
+      --text-muted: #94a3b8;
+      --red-alert: #ef4444;
+      --red-glow: rgba(239, 68, 68, 0.25);
+      --sky-bright: #38bdf8;
+      --amber-bright: #fbbf24;
     }
 
     * {
@@ -30,37 +33,26 @@
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-base);
-      color: var(--text-main);
+      color: var(--text-white);
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
+      padding: 1.25rem;
       position: relative;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Ambient Mesh Background */
+    /* Ambient Background */
     .ambient-bg {
       position: fixed;
       inset: 0;
       z-index: -1;
       background:
-        radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 82% 78%, rgba(229, 193, 88, 0.08) 0%, transparent 45%);
-    }
-
-    .grid-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
-      -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(239, 68, 68, 0.1) 0%, transparent 45%);
+      pointer-events: none;
     }
 
     /* Main Card */
@@ -68,22 +60,18 @@
       position: relative;
       max-width: 560px;
       width: 100%;
-      background: var(--surface);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
+      background-color: var(--card-bg);
       border: 1px solid var(--border-subtle);
       border-radius: 24px;
-      padding: 3rem 2.75rem;
-      box-shadow:
-        0 25px 50px -12px rgba(0, 0, 0, 0.65),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
-      animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      padding: 2.5rem 2.25rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+      animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes fadeUp {
       from {
         opacity: 0;
-        transform: translateY(18px);
+        transform: translateY(16px);
       }
       to {
         opacity: 1;
@@ -91,128 +79,213 @@
       }
     }
 
-    /* Top Status Pill */
+    /* Top Status Bar */
     .header-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 0.9rem;
+      gap: 0.6rem;
+      padding: 0.45rem 1rem;
       border-radius: 999px;
-      background: var(--gold-glow);
-      border: 1px solid var(--border-accent);
-      color: var(--gold-primary);
-      font-size: 0.75rem;
-      font-weight: 600;
+      background-color: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      font-size: 0.78rem;
+      font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
+    /* Red Pulsing Dot */
     .pulse-dot {
-      width: 7px;
-      height: 7px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      background-color: var(--gold-primary);
-      box-shadow: 0 0 10px var(--gold-primary);
-      animation: pulse 2.2s infinite ease-in-out;
+      background-color: var(--red-alert);
+      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8);
+      animation: pulseRed 1.6s infinite;
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(1.25); }
+    @keyframes pulseRed {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.85);
+      }
+      70% {
+        transform: scale(1.15);
+        box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+      }
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+      }
     }
 
     .brand-tag {
-      font-size: 0.8125rem;
-      font-weight: 500;
+      font-size: 0.85rem;
+      font-weight: 600;
       color: var(--text-muted);
-      letter-spacing: 0.02em;
     }
 
-    /* Visual Migration Flow */
+    /* System Migration Flow (High Contrast Solid Colors) */
     .migration-flow {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 0.75rem;
       margin-bottom: 1.5rem;
-      padding: 0.75rem 1rem;
-      background: var(--surface-highlight);
+      padding: 0.875rem 1.125rem;
+      background-color: var(--panel-bg);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
-      font-size: 0.875rem;
+      font-size: 0.95rem;
     }
 
     .system-old {
-      color: var(--text-muted);
+      color: #cbd5e1;
       font-weight: 500;
       text-decoration: line-through;
-      text-decoration-color: rgba(156, 163, 175, 0.5);
+      text-decoration-color: var(--red-alert);
+      text-decoration-thickness: 2px;
     }
 
     .arrow-icon {
-      color: var(--gold-primary);
+      color: var(--sky-bright);
       display: flex;
       align-items: center;
     }
 
     .system-new {
-      font-weight: 700;
-      background: linear-gradient(135deg, #ffffff 0%, #38bdf8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: -0.01em;
+      color: var(--sky-bright);
+      font-weight: 800;
+      letter-spacing: 0.01em;
     }
 
-    /* Typography */
+    /* Title & Lead Paragraph (Solid High-Contrast White) */
     h1 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      line-height: 1.25;
-      letter-spacing: -0.025em;
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--text-white);
       margin-bottom: 0.875rem;
-      background: linear-gradient(180deg, #ffffff 0%, #d1d5db 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
     }
 
     .lead-text {
-      color: var(--text-muted);
-      font-size: 0.975rem;
+      color: var(--text-body);
+      font-size: 1rem;
       line-height: 1.7;
-      margin-bottom: 2rem;
+      margin-bottom: 1.75rem;
     }
 
     .lead-text strong {
-      color: var(--text-main);
-      font-weight: 600;
+      color: var(--text-white);
+      font-weight: 700;
     }
 
-    /* Callout Panel */
+    .lead-text .highlight-sky {
+      color: var(--sky-bright);
+      font-weight: 700;
+    }
+
+    /* Animated Advisor Banner */
+    .advisor-banner {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.18) 0%, rgba(56, 189, 248, 0.05) 100%);
+      border-left: 4px solid var(--sky-bright);
+      border-top: 1px solid rgba(56, 189, 248, 0.3);
+      border-right: 1px solid rgba(56, 189, 248, 0.15);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.15);
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 0.875rem;
+      position: relative;
+      overflow: hidden;
+      animation: slideAdvisor 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+    }
+
+    .advisor-banner::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.16),
+        transparent
+      );
+      animation: shimmerSweep 3.2s infinite ease-in-out;
+    }
+
+    @keyframes slideAdvisor {
+      from {
+        opacity: 0;
+        transform: translateX(-16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes shimmerSweep {
+      0% { left: -100%; }
+      55%, 100% { left: 160%; }
+    }
+
+    .advisor-icon {
+      color: var(--sky-bright);
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      animation: gentleBounce 2.2s infinite ease-in-out;
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+
+    .advisor-text {
+      color: var(--text-white);
+      font-size: 0.975rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    /* Instruction Card */
     .instruction-card {
-      background: linear-gradient(145deg, rgba(229, 193, 88, 0.07) 0%, rgba(17, 22, 34, 0.4) 100%);
-      border: 1px solid var(--border-accent);
+      background-color: var(--panel-bg);
+      border: 1px solid rgba(251, 191, 36, 0.4);
       border-radius: 16px;
-      padding: 1.375rem 1.5rem;
+      padding: 1.375rem 1.4rem;
       display: flex;
       gap: 1rem;
       align-items: flex-start;
-      margin-bottom: 2rem;
+      margin-bottom: 1.75rem;
     }
 
     .instruction-icon {
       flex-shrink: 0;
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
-      background: var(--gold-glow);
-      border: 1px solid var(--border-accent);
-      color: var(--gold-primary);
+      background-color: rgba(251, 191, 36, 0.15);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--amber-bright);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -220,28 +293,33 @@
     }
 
     .instruction-content h2 {
-      font-size: 0.9375rem;
-      font-weight: 600;
-      color: var(--gold-primary);
-      margin-bottom: 0.35rem;
-      letter-spacing: -0.01em;
+      font-size: 1.025rem;
+      font-weight: 700;
+      color: var(--amber-bright);
+      margin-bottom: 0.4rem;
     }
 
     .instruction-content p {
-      font-size: 0.9rem;
-      line-height: 1.6;
-      color: #e5e7eb;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--text-white);
+    }
+
+    .instruction-content strong {
+      color: var(--amber-bright);
+      font-weight: 700;
     }
 
     .duration-badge {
       display: inline-block;
-      margin-top: 0.65rem;
-      padding: 0.25rem 0.65rem;
-      background: rgba(255, 255, 255, 0.06);
-      border-radius: 6px;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--text-main);
+      margin-top: 0.75rem;
+      padding: 0.35rem 0.8rem;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-white);
     }
 
     /* Footer */
@@ -249,39 +327,36 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 1.5rem;
+      gap: 1rem;
+      padding-top: 1.35rem;
       border-top: 1px solid var(--border-subtle);
-      font-size: 0.8125rem;
-      color: var(--text-muted);
+      font-size: 0.85rem;
+      color: var(--text-body);
     }
 
     .progress-bar {
-      width: 90px;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.08);
+      width: 96px;
+      height: 6px;
+      background-color: rgba(255, 255, 255, 0.12);
       border-radius: 999px;
       overflow: hidden;
+      flex-shrink: 0;
     }
 
     .progress-fill {
-      width: 65%;
+      width: 68%;
       height: 100%;
-      background: linear-gradient(90deg, var(--gold-primary), var(--cyan-accent));
+      background: linear-gradient(90deg, var(--red-alert), var(--sky-bright));
       border-radius: 999px;
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 480px) {
       .card {
-        padding: 2.25rem 1.5rem;
+        padding: 1.85rem 1.35rem;
         border-radius: 20px;
       }
       h1 {
         font-size: 1.45rem;
-      }
-      .header-meta {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.75rem;
       }
       .instruction-card {
         flex-direction: column;
@@ -292,7 +367,6 @@
 </head>
 <body>
   <div class="ambient-bg"></div>
-  <div class="grid-overlay"></div>
 
   <main class="card">
     <div class="header-meta">
@@ -306,7 +380,7 @@
     <div class="migration-flow">
       <span class="system-old">Turen Dashboard</span>
       <span class="arrow-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <line x1="5" y1="12" x2="19" y2="12"></line>
           <polyline points="12 5 19 12 12 19"></polyline>
         </svg>
@@ -314,15 +388,24 @@
       <span class="system-new">Gudang Pintar</span>
     </div>
 
-    <h1>Peningkatan & Migrasi Sistem</h1>
+    <h1>Peningkatan &amp; Migrasi Sistem</h1>
 
     <p class="lead-text">
-      Saat ini layanan <strong>Turen Dashboard</strong> sedang dalam tahap perbaikan serta peningkatan infrastruktur menuju ekosistem baru <strong>Gudang Pintar</strong> demi performa dan akurasi data yang lebih optimal.
+      Saat ini layanan <strong>Turen Dashboard</strong> sedang dalam tahap perbaikan serta peningkatan infrastruktur menuju ekosistem baru <span class="highlight-sky">Gudang Pintar</span> demi performa dan akurasi data yang lebih optimal.
     </p>
+
+    <div class="advisor-banner">
+      <span class="advisor-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+      </span>
+      <span class="advisor-text">Gus Wildzany Menyarankan :</span>
+    </div>
 
     <div class="instruction-card">
       <div class="instruction-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 20h9"></path>
           <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
         </svg>
